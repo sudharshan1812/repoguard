@@ -1,0 +1,23 @@
+name: RepoGuard
+description: Finds vulnerable Python dependencies and shows whether your code can reach them
+inputs:
+  path:
+    description: Folder to scan
+    default: "."
+  sarif:
+    description: Where to write the SARIF report
+    default: repoguard.sarif
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.13"
+    - shell: bash
+      env:
+        SCAN_PATH: ${{ inputs.path }}
+        SCAN_SARIF: ${{ inputs.sarif }}
+        ACTION_PATH: ${{ github.action_path }}
+      run: |
+        pip install --quiet "$ACTION_PATH"
+        repoguard "$SCAN_PATH" --sarif "$SCAN_SARIF"

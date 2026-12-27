@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repoguard-scan"
+version = "0.1.0"
+description = "Finds vulnerable Python dependencies and shows whether your code can reach them"
+readme = "README.md"
+requires-python = ">=3.10"
+
+[project.scripts]
+repoguard = "repoguard.__main__:main"
+
+[tool.setuptools]
+packages = ["repoguard"]
+package-data = { repoguard = ["advisories.json"] }
+
+[tool.pytest.ini_options]
+addopts = "--basetemp=.pytest_tmp"
+pythonpath = ["."]
