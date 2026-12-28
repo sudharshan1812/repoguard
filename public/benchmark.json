@@ -1,0 +1,365 @@
+{
+  "cases": 50,
+  "called": 31,
+  "not_called": 19,
+  "repoguard": {
+    "missed": 0,
+    "noise_removed": 14
+  },
+  "text_search": {
+    "missed": 13,
+    "noise_removed": 11
+  },
+  "rows": [
+    {
+      "case": "direct_call",
+      "called": true,
+      "verdict": "reachable",
+      "evidence": "main.py:2 uses yaml.load",
+      "text_search": true
+    },
+    {
+      "case": "import_alias",
+      "called": true,
+      "verdict": "reachable",
+      "evidence": "main.py:2 uses yaml.load",
+      "text_search": false
+    },
+    {
+      "case": "from_import",
+      "called": true,
+      "verdict": "reachable",
+      "evidence": "main.py:2 uses yaml.load",
+      "text_search": false
+    },
+    {
+      "case": "from_import_alias",
+      "called": true,
+      "verdict": "reachable",
+      "evidence": "main.py:2 uses yaml.load",
+      "text_search": false
+    },
+    {
+      "case": "import_inside_function",
+      "called": true,
+      "verdict": "reachable",
+      "evidence": "main.py:3 uses yaml.load",
+      "text_search": true
+    },
+    {
+      "case": "through_helpers",
+      "called": true,
+      "verdict": "reachable",
+      "evidence": "main.py:3 uses yaml.load",
+      "text_search": true
+    },
+    {
+      "case": "function_in_dict",
+      "called": true,
+      "verdict": "reachable",
+      "evidence": "main.py:2 uses yaml.load",
+      "text_search": true
+    },
+    {
+      "case": "saved_function",
+      "called": true,
+      "verdict": "reachable",
+      "evidence": "main.py:2 uses yaml.load",
+      "text_search": true
+    },
+    {
+      "case": "method_call",
+      "called": true,
+      "verdict": "reachable",
+      "evidence": "main.py:3 uses yaml.load",
+      "text_search": true
+    },
+    {
+      "case": "overridden_method",
+      "called": true,
+      "verdict": "reachable",
+      "evidence": "main.py:4 uses yaml.load",
+      "text_search": true
+    },
+    {
+      "case": "decorated_handler",
+      "called": true,
+      "verdict": "reachable",
+      "evidence": "main.py:7 uses yaml.load",
+      "text_search": true
+    },
+    {
+      "case": "used_in_lambda",
+      "called": true,
+      "verdict": "reachable",
+      "evidence": "main.py:2 uses yaml.load",
+      "text_search": true
+    },
+    {
+      "case": "getattr_literal",
+      "called": true,
+      "verdict": "unknown",
+      "evidence": "main.py:2 passes yaml around as a value",
+      "text_search": false
+    },
+    {
+      "case": "getattr_built_name",
+      "called": true,
+      "verdict": "unknown",
+      "evidence": "main.py:2 passes yaml around as a value",
+      "text_search": false
+    },
+    {
+      "case": "import_module",
+      "called": true,
+      "verdict": "unknown",
+      "evidence": "main.py:2 uses importlib.import_module, which can reach any code",
+      "text_search": false
+    },
+    {
+      "case": "star_import",
+      "called": true,
+      "verdict": "unknown",
+      "evidence": "main.py imports everything from yaml",
+      "text_search": false
+    },
+    {
+      "case": "exec_string",
+      "called": true,
+      "verdict": "unknown",
+      "evidence": "main.py:2 uses exec, which can reach any code",
+      "text_search": true
+    },
+    {
+      "case": "globals_lookup",
+      "called": true,
+      "verdict": "unknown",
+      "evidence": "main.py:3 uses globals, which can reach any code",
+      "text_search": true
+    },
+    {
+      "case": "sys_modules_lookup",
+      "called": true,
+      "verdict": "unknown",
+      "evidence": "main.py:4 uses sys.modules, which can reach any code",
+      "text_search": false
+    },
+    {
+      "case": "dependency_calls_it",
+      "called": true,
+      "verdict": "unknown",
+      "evidence": "yaml is never imported here, but another dependency may use it",
+      "text_search": false
+    },
+    {
+      "case": "dependency_calls_it_and_safe_use",
+      "called": true,
+      "verdict": "unknown",
+      "evidence": "Your code does not reach it, but confhelper is not in the requirements, so it could not be checked",
+      "text_search": false
+    },
+    {
+      "case": "attrgetter",
+      "called": true,
+      "verdict": "unknown",
+      "evidence": "main.py:3 passes yaml around as a value",
+      "text_search": false
+    },
+    {
+      "case": "partial",
+      "called": true,
+      "verdict": "reachable",
+      "evidence": "main.py:3 uses yaml.load",
+      "text_search": true
+    },
+    {
+      "case": "passed_to_map",
+      "called": true,
+      "verdict": "reachable",
+      "evidence": "main.py:2 uses yaml.load",
+      "text_search": true
+    },
+    {
+      "case": "class_attribute",
+      "called": true,
+      "verdict": "reachable",
+      "evidence": "main.py:3 uses yaml.load",
+      "text_search": true
+    },
+    {
+      "case": "default_argument",
+      "called": true,
+      "verdict": "reachable",
+      "evidence": "main.py:2 uses yaml.load",
+      "text_search": true
+    },
+    {
+      "case": "async_function",
+      "called": true,
+      "verdict": "reachable",
+      "evidence": "main.py:3 uses yaml.load",
+      "text_search": true
+    },
+    {
+      "case": "module_members",
+      "called": true,
+      "verdict": "unknown",
+      "evidence": "main.py:3 passes yaml around as a value",
+      "text_search": false
+    },
+    {
+      "case": "builtins_eval",
+      "called": true,
+      "verdict": "unknown",
+      "evidence": "main.py:3 uses eval, which can reach any code",
+      "text_search": true
+    },
+    {
+      "case": "resolve_name",
+      "called": true,
+      "verdict": "unknown",
+      "evidence": "main.py:4 uses pkgutil.resolve_name, which can reach any code",
+      "text_search": false
+    },
+    {
+      "case": "renamed_exec",
+      "called": true,
+      "verdict": "unknown",
+      "evidence": "main.py:2 uses exec, which can reach any code",
+      "text_search": true
+    },
+    {
+      "case": "safe_load_only",
+      "called": false,
+      "verdict": "unreachable",
+      "evidence": "yaml is imported, but not yaml.load or yaml.load_all or yaml.full_load or yaml.full_load_all or yaml.FullLoader or yaml.loader or yaml.constructor",
+      "text_search": false
+    },
+    {
+      "case": "safe_load_from_import",
+      "called": false,
+      "verdict": "unreachable",
+      "evidence": "yaml is imported, but not yaml.load or yaml.load_all or yaml.full_load or yaml.full_load_all or yaml.FullLoader or yaml.loader or yaml.constructor",
+      "text_search": false
+    },
+    {
+      "case": "dump_only",
+      "called": false,
+      "verdict": "unreachable",
+      "evidence": "yaml is imported, but not yaml.load or yaml.load_all or yaml.full_load or yaml.full_load_all or yaml.FullLoader or yaml.loader or yaml.constructor",
+      "text_search": false
+    },
+    {
+      "case": "imported_not_used",
+      "called": false,
+      "verdict": "unreachable",
+      "evidence": "yaml is imported, but not yaml.load or yaml.load_all or yaml.full_load or yaml.full_load_all or yaml.FullLoader or yaml.loader or yaml.constructor",
+      "text_search": false
+    },
+    {
+      "case": "dead_function",
+      "called": false,
+      "verdict": "unreachable",
+      "evidence": "main.py:2 uses yaml.load inside old(), which nothing calls",
+      "text_search": true
+    },
+    {
+      "case": "dead_chain",
+      "called": false,
+      "verdict": "unreachable",
+      "evidence": "main.py:3 uses yaml.load inside old(), which nothing calls",
+      "text_search": true
+    },
+    {
+      "case": "same_name_other_module",
+      "called": false,
+      "verdict": "unreachable",
+      "evidence": "yaml is imported, but not yaml.load or yaml.load_all or yaml.full_load or yaml.full_load_all or yaml.FullLoader or yaml.loader or yaml.constructor",
+      "text_search": false
+    },
+    {
+      "case": "own_load_function",
+      "called": false,
+      "verdict": "unreachable",
+      "evidence": "yaml is imported, but not yaml.load or yaml.load_all or yaml.full_load or yaml.full_load_all or yaml.FullLoader or yaml.loader or yaml.constructor",
+      "text_search": false
+    },
+    {
+      "case": "only_in_comment",
+      "called": false,
+      "verdict": "unreachable",
+      "evidence": "yaml is imported, but not yaml.load or yaml.load_all or yaml.full_load or yaml.full_load_all or yaml.FullLoader or yaml.loader or yaml.constructor",
+      "text_search": true
+    },
+    {
+      "case": "only_in_text",
+      "called": false,
+      "verdict": "unreachable",
+      "evidence": "yaml is imported, but not yaml.load or yaml.load_all or yaml.full_load or yaml.full_load_all or yaml.FullLoader or yaml.loader or yaml.constructor",
+      "text_search": true
+    },
+    {
+      "case": "never_imported",
+      "called": false,
+      "verdict": "unknown",
+      "evidence": "yaml is never imported here, but another dependency may use it",
+      "text_search": false
+    },
+    {
+      "case": "behind_false_flag",
+      "called": false,
+      "verdict": "reachable",
+      "evidence": "main.py:4 uses yaml.load",
+      "text_search": true
+    },
+    {
+      "case": "dead_function_shared_name",
+      "called": false,
+      "verdict": "reachable",
+      "evidence": "main.py:2 uses yaml.load",
+      "text_search": true
+    },
+    {
+      "case": "caught_early_return",
+      "called": false,
+      "verdict": "reachable",
+      "evidence": "main.py:4 uses yaml.load",
+      "text_search": true
+    },
+    {
+      "case": "partial_safe",
+      "called": false,
+      "verdict": "unreachable",
+      "evidence": "yaml is imported, but not yaml.load or yaml.load_all or yaml.full_load or yaml.full_load_all or yaml.FullLoader or yaml.loader or yaml.constructor",
+      "text_search": false
+    },
+    {
+      "case": "unused_class",
+      "called": false,
+      "verdict": "unreachable",
+      "evidence": "main.py:3 uses yaml.load inside read(), which nothing calls",
+      "text_search": true
+    },
+    {
+      "case": "load_on_own_object",
+      "called": false,
+      "verdict": "unreachable",
+      "evidence": "yaml is imported, but not yaml.load or yaml.load_all or yaml.full_load or yaml.full_load_all or yaml.FullLoader or yaml.loader or yaml.constructor",
+      "text_search": false
+    },
+    {
+      "case": "imported_for_types",
+      "called": false,
+      "verdict": "unreachable",
+      "evidence": "yaml is imported, but not yaml.load or yaml.load_all or yaml.full_load or yaml.full_load_all or yaml.FullLoader or yaml.loader or yaml.constructor",
+      "text_search": false
+    },
+    {
+      "case": "module_passed_safely",
+      "called": false,
+      "verdict": "unknown",
+      "evidence": "main.py:3 passes yaml around as a value",
+      "text_search": false
+    }
+  ]
+}

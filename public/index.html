@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RepoGuard</title>
+<meta name="description" content="Finds vulnerable Python dependencies and shows whether your code can reach them.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Cpath fill='%23ff5a6e' d='M5 13h22v7H5z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Schibsted+Grotesk:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header><a href="/">RepoGuard</a><nav><a href="#try">Try it</a><a href="#proof">How accurate</a><a href="#install">Install</a></nav></header>
+<main>
+  <section class="intro">
+    <h1>Is that vulnerability <mark>really</mark> in your way?</h1>
+    <p>Scanners list every weak package you install. RepoGuard reads your Python and marks the lines that can reach the weak part, so you fix those first.</p>
+  </section>
+
+  <section id="try" aria-label="Scanner">
+    <div class="samples" role="group" aria-label="Sample programs"></div>
+    <div class="desk">
+      <form id="form" class="sheet">
+        <div class="tabs">
+          <label for="code">app.py</label>
+          <button type="button" id="edit" hidden>Edit code</button>
+        </div>
+        <textarea id="code" spellcheck="false" wrap="off"></textarea>
+        <ol id="marked" hidden></ol>
+        <label for="requirements" class="file">requirements.txt</label>
+        <textarea id="requirements" spellcheck="false"></textarea>
+        <button id="go">Scan this code</button>
+        <p class="note">Your code is read, never run or stored. Leave out real passwords and keys.</p>
+      </form>
+      <div id="result" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="proof">
+    <h2>We ran 50 programs to find out how often it is right</h2>
+    <p id="summary"></p>
+    <div id="chart"></div>
+    <details><summary>See all 50 programs</summary><ul id="cases"></ul></details>
+  </section>
+
+  <section id="install">
+    <h2>Run it on your own project</h2>
+    <div class="steps">
+      <div><h3>In a terminal</h3><pre>pip install .
+repoguard path/to/project</pre><p>Run this inside the RepoGuard folder. Needs Python 3.10 or later and nothing else.</p></div>
+      <div><h3>With your tests as evidence</h3><pre>coverage run -m pytest
+coverage json
+repoguard . --coverage coverage.json</pre><p>A weak line that your tests ran is always marked reachable.</p></div>
+    </div>
+  </section>
+</main>
+<footer><p>RepoGuard knows the weak function for 35 vulnerabilities in 18 packages. It marks all others as unknown instead of guessing.</p></footer>
+<script src="/app.js"></script>
+</body>
+</html>
